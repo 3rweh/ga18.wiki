@@ -11,11 +11,11 @@ This README will be updated throughout the project and work as a diary. This fil
 PROJECT PLANNING 
     
 WHAT TO DO: 
-
 Read the paper. Get a good understanding of the context. The lifestyle of the bacteria studied etc.. What are the results from the research. What are the conclusions made. Build an own pipeline of how to replicate the research.
 
 HOW TO DO IT:
-Get a good understanding of the paper by taking good notes while reading. Start the planning of the project plan presentation. Start using the created project at Github and upload the files. Get a clear view of the different methods used by the researchers, so that the pipeline can be created with a good understanding of the workflow.
+Take good notes while reading the article. Start the planning of the project plan presentation. Start using the created project at Github and upload the files. Get a clear view of the different methods used by the researchers, so that the pipeline can be created with a good understanding of the workflow.
+
 WHEN TO DO IT:
 The project planning has to be crystal clear and well structured the 9th of april. This include getting familiar with the data sets and also rename the files into informative names. 
 
@@ -60,6 +60,11 @@ Proteomics and protein identification
 DATA AVAILABILITY:	
 BioProject: PRJEB21703. Assembly: GCA_900198525.1. Raw reads for transciptome sequencing: PRJEB21842.
 
+End of article notes.
+
+----------------------------------------------------------------------------------------------------------------
+The different analyses needed for the project.
+
 BASIC ANALYSIS:
 Genome assembly of PacBio reads.
 Assembly quality assesment.
@@ -75,3 +80,23 @@ Analysis of metabolic and other functional capabilities.
 Comparative genomics: comparison of genes in common with 1 or more species.
 Identification of other sequences within the genome (promoters, repeats, mobile elements...)
 Deeper analysis of the differential axpression results: e.g. through evaluation of systems and genes that are differentially expressed, comparison with the results in the published paper.
+
+WORKFLOW:
+
+# 1 Reads quality control
+There is a specific file for this, the other files have already been quality controlled. To think about: What is the structure of the FASTQ file? How is the quality of the data stored in the FASTQ files? How are paired reads identified? Hos is the quality of your data? What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+Software: FASTQC
+
+# 2 Reads preprocessing
+An essential step when working with short-reads is removing the low quality base-calls and present adapters from reads. Step is already done. To think about: How many reads have been discarded after trimming? How can this affect your future analyses and results? How is the quality of your data after trimming? What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+Software: Trimmomatic
+
+# 3 Genome and Metagenome Assembly
+There are different assemblers that can be used depending on the characteristics of your sequencing reads (short or long reads) and the kind of data (DNA, RNA, metagenome...). To think about: What information can you get from the plots and reports given by the assembler? What intermediate steps generate informative output about the assembly? How many contigs do you expect? How many do you obtain? What is the difference between a contig and a unitig? What is the difference between a contig and a scaffhold? What are the kmers? What kmer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big kmer? Some assemblers can include a read-correction step before doing the assembly. What is this step doing? How different do different assemblers perform for the same data? Can you see any other letter apart from AGTC in your assembly? If so, what are those?
+DNA assembly software: Canu (de novo long reads), SOAPdenovo (short reads that can produce large genomes), Megahit (especially designed for large and complex metagenomics NGS reads)
+RNA assembly software: Trinity (de novo reconstruction of transcriptomes from RNA-seq data) On Uppmax use the version 2.4.0.
+
+# 4 Assembly evaluation
+There are different strategies to test how good an assembly is. To think about: what do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig...) How does your assembly compare with the reference assembly? What can havecaused the difference? What do you think your assembly is better/worse than the public one? When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?
+Assembly evaluation software: QUAST, MUMmerplot.
+
