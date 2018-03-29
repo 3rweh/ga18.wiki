@@ -3,7 +3,7 @@ Welcome to the ga18 wiki!
  
 The directory genomeanlysis include files used for the project in the course Genome Anlaysis.
 
-This README will be updated throughout the project and work as a diary. This file version might be ignored and put into the github project ga2018. If so, I will document this clearly.
+This README will be updated throughout the project and work as a diary.
 
 ----------------------------------------------------------------------------------------------------------------
 #2018-03-28
