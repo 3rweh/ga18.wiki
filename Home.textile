@@ -42,7 +42,6 @@ The sequencing and assembly of L. ferriphilum DNA gave two polished contiguous s
 The genomes of six L. ferriphilum strains are available, two of which are considered complete. All six genomes show high degree of identity, with 1,769 orthologous gene clusters conserved in all 6 strains. the type strain exhibited the largest number of unique gene clusters, which is reflected in the outgrouping of the two type 
 strain sequences in the phylogenetic tree. Many of the genes that are distinct for a paricular strain seem to be related to insertions or deletions of mobile elements. The NIF cluster seems to be unique to the newly sequenced contig. 
 
-----------------------------------------------------------------------------------------------------------------
 #2018-03-29
 
 MATERIALS AND METHODS: 
