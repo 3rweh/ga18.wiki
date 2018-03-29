@@ -1,0 +1,77 @@
+Welcome to the ga18 wiki!
+
+ 
+The directory genomeanlysis include files used for the project in the course Genome Anlaysis.
+
+This README will be updated throughout the project and work as a diary. This file version might be ignored and put into the github project ga2018. If so, I will document this clearly.
+
+----------------------------------------------------------------------------------------------------------------
+#2018-03-28
+
+PROJECT PLANNING 
+    
+WHAT TO DO: 
+
+Read the paper. Get a good understanding of the context. The lifestyle of the bacteria studied etc.. What are the results from the research. What are the conclusions made. Build an own pipeline of how to replicate the research.
+
+HOW TO DO IT:
+Get a good understanding of the paper by taking good notes while reading. Start the planning of the project plan presentation. Start using the created project at Github and upload the files. Get a clear view of the different methods used by the researchers, so that the pipeline can be created with a good understanding of the workflow.
+WHEN TO DO IT:
+The project planning has to be crystal clear and well structured the 9th of april. This include getting familiar with the data sets and also rename the files into informative names. 
+
+Reading the paper: Multi-omics Reveals the Lifesyle of he Acidophilic, Mineral-oxidizing Model Species Leptospirillum ferriphilum.
+    
+Notes (almost all the text is copied from the article)
+    
+ABSTRACT:
+Leptospirillum ferriphilum, major role in acidic, metal-rich environments. One of the most prevalent iron oxidizers during moderately thermophilic biomining. PacBio single-molecule real-time (SMRT) long-read sequencing. Previously undiscovered nitrogenas cluster for atmospheric nitrogen fixation and elucidated metabolic systems taking part in energy conservation, carbon fixation, pH homeostasis, heavy metal tolerance, the oxidative stress response, chemotaxis and motility, quorum sensing, and biofilm formation. mRNA transcript counts and protein concentration were compared between different cell population (nutrient solutions). 
+Further accurate proteomic and transcriptomic investigation of this acidophilic model species in the future. Light is shed on adaptation strategies of Leptospirillum ferriphilum for growth on the copper mineral halcopyrite. These data can be used to deepen the understanding and optimization of bioleaching and biooxidation, techniques that present sustaiable and environmentally friendly alternatives to many traditional methods form metal extraction.
+
+Leptospirillum genus comprises four described species of Gram-negative, chemolitoautotrophic, and acidophilic bacteria. L. ferriphilum type strain gives a temperature optimum of 30 C to 37 C, although many isolated strains are defined as being moderately thermophilic. It hs a pH optimum of 1.4 to 1.8, which requires the cells to maintain an internal cytoplasmic pH close to neutral in the face of an 10⁴-fold proton gradient across the cytoplasmic membrane. Results in the homeostasis mechanisms, including proton pumps.
+    
+A critical sage of biomining is cell attechment and biofilm formation on the ore surface. Understanding the genetics basis for cell attachment on metal sulfides may help in the design of strategies to simulate violeaching rates, speed up the initiation of bioleaching operations, and improve the persistance of active cells in heap bioleaching operations.
+
+The identification of the genes responsible for biological processes in acidophiles has been hindered until the very recent development of gene knockout systems, and these methods are still lacking for he Leptospirilli. A method to circumvent this limitation is the identification of gene homologs in genome sequences and 		"metagenome-assembled genomes" (MAGs) that hve been used to construct models of individual acidophile strains through to community interactions. Although several genomes and MAGs from L. ferriphilum strains have been reported, the fact tha only a draft genome of the L. ferriphilum type strain is available has hindered efforts 
+to elucidate its metabolic properties and evolutionary relationships with other Leptospirilli.
+    
+However, the study of this article provides the complete, closed genome of L. ferriphilum that allows metabolic insights and reveals evolutionary relationships to the Leptospirilli and other acidophiles. In addition, they have used RNA transcript sequencing and proteomics to identify the genes used for growth on Fe²⁺ and during biomining of chalcopyrie.
+    
+RESULTS AND DISCUSSION:
+The sequencing and assembly of L. ferriphilum DNA gave two polished contiguous sequences (contigs). Contig 1 was 2,569,357 bases with a depth of coverage of 574-fold. Contig 2 was 41,141 bases with a depth of coverage of 33-fold. Although, contig 2 was excluded(?) due to the low-depth coverage and absence of typical plasmid genes.
+    
+The genomes of six L. ferriphilum strains are available, two of which are considered complete. All six genomes show high degree of identity, with 1,769 orthologous gene clusters conserved in all 6 strains. the type strain exhibited the largest number of unique gene clusters, which is reflected in the outgrouping of the two type 
+strain sequences in the phylogenetic tree. Many of the genes that are distinct for a paricular strain seem to be related to insertions or deletions of mobile elements. The NIF cluster seems to be unique to the newly sequenced contig. 
+
+----------------------------------------------------------------------------------------------------------------
+#2018-03-29
+
+MATERIALS AND METHODS: 
+
+DNA genomic analysis
+PacBio SMRT was used to sequence the genomic DNA. Assembly was conducted with HGAP3 (look it up) at the sequencing facility. The large contig was circularized with Circular after inspection of dot plots produced with Gepard. PROKKA v1.12-beta was used for genome annotation, which included PRODIGAL v2.6.3 for the prediction of protein-encoding sequences. Functional annotation of coding sequences (CDSs) was performed with a custom genus database of related genomes downloaded from the Integrated Microbial Genome (IMG) system: Leptospirillum sp. group IV UBA BS (GOLD identification Ga0053748 [https://gold.jgi.doe.gov/analysis_projects?id⫽Ga0053748]), “Leptospirillum sp. group II C75” (GOLD identification Ga0039193 [https://gold.jgi.doe.gov/analysis_projects?id⫽Ga0039193]), L. ferrooxidans C2-3 (NCBI RefSeq accession number AP012342), L. ferriphilum ML-04 			(NCBI RefSeq accession number CP002919), L. ferriphilum DSM 14647 (GOLD identification Ga0059175 [https://gold.jgi.doe.gov/analysis_projects?id⫽Ga0059175]), and L. ferriphilum YSK (NCBI RefSeq accession number CP007243). Protein sequences were searched (blastp) in PROKKA against the genus database, and annotation of best-matching hits were transferred with an E value cutoff of 1e-9. Additionally, the standard database in PROKKA were searched. For additional information , in-house hidden Markov model (HMM) database were searched, 
+including KEGG orthologous groups (KOs), PFAM, TIGRFAM, UniProt-enzymes, and MetaCyt (additional details are available in reference 74). Furthermore, the annotation tool Pannzer was applied.
+
+RNA transciptomic anlysis
+A custom pipeline was written in snakemake (76)... the source code is available at (https://git-r3lab.uni.lu/malte.herold/LF_omics_analysis. TRIMMOMATIC v0.36 was used for preprocess raw reads for RNA sequencing. TruSeq3-PE.fa was used for adapters. Preprocessed reads were mapped onto a concatination of reference genomes of three acidophiles, including the newly assembled chromosome of L. ferriphilum, with bowtie2 v2.3.2 with default settings.Read mappings to CDSs were counted with the software featureCounts from subread package v1.5.2 (78), and the -s 2 option was used to include only reads on the correct strand. Raw reads counts were normalized to the gene length and the sum of total counted reads. Normalized counts were represented as transcripts per million base pairs (TPM). Raw counts for the CDS features of continuous and batch culture samples were subjected to differential analysis with DeSeq2 v1.16.1 (79).
+
+Proteomics and protein identification
+-
+
+DATA AVAILABILITY:	
+BioProject: PRJEB21703. Assembly: GCA_900198525.1. Raw reads for transciptome sequencing: PRJEB21842.
+
+BASIC ANALYSIS:
+Genome assembly of PacBio reads.
+Assembly quality assesment.
+Structural and functional annotation.
+Synteny comparison with a closely realted genome.
+Mapping and counting RNA-seq reads, and anlysing differential expression.
+Biological interpretation of the results
+
+EXTRA ANALYSES:		
+Assembly refinement and comparison with other software.
+Annotation refinement (verification and improvement).
+Analysis of metabolic and other functional capabilities.
+Comparative genomics: comparison of genes in common with 1 or more species.
+Identification of other sequences within the genome (promoters, repeats, mobile elements...)
+Deeper analysis of the differential axpression results: e.g. through evaluation of systems and genes that are differentially expressed, comparison with the results in the published paper.
