@@ -80,6 +80,18 @@ Comparative genomics: comparison of genes in common with 1 or more species.
 Identification of other sequences within the genome (promoters, repeats, mobile elements...)
 Deeper analysis of the differential axpression results: e.g. through evaluation of systems and genes that are differentially expressed, comparison with the results in the published paper.
 
+TIME ESTIMATE:
+Reads preprocessing: Timmometric, 15 min per file (2 cores)
+DNA assembly: Canu, 11.5 h (2 cores)
+Assembly evaluation: Quast, 15 min (1 core)
+Annotation: Prokka, 5 min (2 cores)
+(Statistics of how many different functions you get)
+Annotation: eggNOGmapper, 1 h (HHM algorithm)
+Synteny comparison with other closely related genomes: BLAST ~ 2 h
+Aligner: BWA, 5 h (2 cores)
+Differential expression part 1: Htseq, 8 h
+Differential expression part 2: Deseq2, ? h
+
 WORKFLOW:
 
 # 1 Reads quality control
@@ -116,6 +128,7 @@ To think about: How relevant is the output format that you choose? How do the re
 Software: Blastn
 
 # 9 Mapping
+
 
 # 10 Post-mapping analyses
 
