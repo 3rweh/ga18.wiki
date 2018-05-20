@@ -1,14 +1,27 @@
-Welcome to the ga18 wiki!
+Welcome to the ga18 wiki for the project course Genome Analysis!
 
- 
-The directory genomeanlysis include files used for the project in the course Genome Anlaysis.
+This wiki contains ABSTRACT/INTRODUCTION, PROJECT PLANNING, PROJECT ANALYSIS and finally PROJECT EVALUATION.
 
-This README will be updated throughout the project and work as a diary.
+See README for a day to day update of the laboratory work.
 
-----------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------
+#2018-05-20
+
+INTRODUCTION:
+
+The course of Genome Analysis required an implementation of a bioinformatic project. Students had to pick one of various preselected scientific papers and try to redo the major parts of the bioinformatic analyses.
+
+I was fortunate to work with "Multi-omics reveal the lifestyle of the acidophilic, mineral-oxidizing model species Leptospirillum ferriphilum" (Christel et al., 2017). According to Christel et al., (2017) the important bioleaching bacteria, L. ferriphilum, doesn't have a complete genome sequence of the type strain. Therefore, the possibilities of investigating its strategies and adaptations to survive and compete are limited. A possible expectation of Christel et al., (2017) was to broaden the ovarall knowledge of L. ferriphilum, and to highlight some informative features to deepen the understanding of bioleaching and biooxidation. The traditional methods for mineral extraction are by far not sustainable and environmentally friendly. Therefore, it might be of everyone's interest to develop the understanding of bioleaching bacterias.
+
+Guidence was provided from four TAs: Alejandro, Andrea, Eva and Guilherme.
+An excellent and comprehensive student manual also helped all through the project.
+
+Finnaly, the provided cload computing system, UPPMAX, was unfortunately down due to maintenance work the first two weeks. This resulted in lost project time.
+
+--------------------------------------------------------------------------------------------------------------------------
 #2018-03-28
 
-PROJECT PLANNING 
+PROJECT PLANNING: 
     
 WHAT TO DO: 
 Read the paper. Get a good understanding of the context. The lifestyle of the bacteria studied etc.. What are the results from the research. What are the conclusions made. Build an own pipeline of how to replicate the research.
@@ -18,6 +31,53 @@ Take good notes while reading the article. Start the planning of the project pla
 
 WHEN TO DO IT:
 The project planning has to be crystal clear and well structured the 9th of april. This include getting familiar with the data sets and also rename the files into informative names. 
+
+The different analyses needed for the project:
+BASIC ANALYSIS:
+Genome assembly of PacBio reads.
+Assembly quality assesment.
+Structural and functional annotation.
+Synteny comparison with a closely realted genome.
+Mapping and counting RNA-seq reads, and anlysing differential expression.
+Biological interpretation of the results
+
+EXTRA ANALYSES:		
+Assembly refinement and comparison with other software.
+Annotation refinement (verification and improvement).
+Analysis of metabolic and other functional capabilities.
+Comparative genomics: comparison of genes in common with 1 or more species.
+Identification of other sequences within the genome (promoters, repeats, mobile elements...)
+Deeper analysis of the differential axpression results: e.g. through evaluation of systems and genes that are differentially expressed, comparison with the results in the published paper.
+
+TIME ESTIMATE:
+Reads preprocessing: Timmometric, 15 min per file (2 cores)
+DNA assembly: Canu, 11.5 h (2 cores)
+Assembly evaluation: Quast, 15 min (1 core)
+Annotation: Prokka, 5 min (2 cores)
+(Statistics of how many different functions you get)
+Annotation: eggNOGmapper, 1 h (HHM algorithm)
+Synteny comparison with other closely related genomes: BLAST ~ 2 h
+Aligner: BWA, 5 h (2 cores)
+Differential expression part 1: Htseq, 8 h
+Differential expression part 2: Deseq2, ? h
+
+--------------------------------------------------------------------------------------------------------------------------
+#2018-05-20
+PROJECT ANALYSIS:
+
+* The DNA assembly was done by Canu 1.7. See ./code/01_bash_assembly.sh for exact code used.
+* The assembly evaluation was done by Quast. See ./code/03_assembly_qualitycheck.sh for exact code.
+* The assembly annotation was done by Prokka. See ./code/04_prokka_code.sh for exact code.
+* Two raw RNA reads were trimmed by Trimmomatic. The other raw RNA reads had been pre trimmed by the teachers. See ./code/06_trimmometric_bash.sh for exact code. 
+* The RNA alignment was done by BWA MEM toghether with samTools to compress and sort the result files. I divided this step into two parts. The script for the alignment piped the outfiles from BWA MEM with samTools to get the compressed files called bam files. Then, I used another script to sort the compressed bam files with another function of samTools. See ./code/05_bwa_mem.sh for exact code for the first part and ./code/07_samtools_sort_bash.sh for the second sorting part. This could easily have been done with one script only. However, I didn't comprehend how to do it at that time.
+* The differential expression part consisted of two parts. One part where the sorted bam files from the BWA MEM and samTools were counted with HTSeq-count. Here it was important to specify options for the HTSeq. See ./code/08_htseq_bash.sh for exact code. The second part analysed the counted files from HTSeq-count with DESeq2 in R. See ./code/10_DESeq2_script.sh for some of the arguments and results provided with DESeq2.
+* Synteny comparison with other closely related genomes was tested with the annotation file from Prokka using blastp. See ./code/09_blasp_bash.sh for exact code. The comparison was too big and the run didn't finish before the batch job was ended due to time limit. 
+
+--------------------------------------------------------------------------------------------------------------------------
+#2018-05-20
+PROJECT EVALUATION:
+
+
 
 Reading the paper: Multi-omics Reveals the Lifesyle of he Acidophilic, Mineral-oxidizing Model Species Leptospirillum ferriphilum.
     
@@ -62,35 +122,7 @@ BioProject: PRJEB21703. Assembly: GCA_900198525.1. Raw reads for transciptome se
 End of article notes.
 
 ----------------------------------------------------------------------------------------------------------------
-The different analyses needed for the project.
 
-BASIC ANALYSIS:
-Genome assembly of PacBio reads.
-Assembly quality assesment.
-Structural and functional annotation.
-Synteny comparison with a closely realted genome.
-Mapping and counting RNA-seq reads, and anlysing differential expression.
-Biological interpretation of the results
-
-EXTRA ANALYSES:		
-Assembly refinement and comparison with other software.
-Annotation refinement (verification and improvement).
-Analysis of metabolic and other functional capabilities.
-Comparative genomics: comparison of genes in common with 1 or more species.
-Identification of other sequences within the genome (promoters, repeats, mobile elements...)
-Deeper analysis of the differential axpression results: e.g. through evaluation of systems and genes that are differentially expressed, comparison with the results in the published paper.
-
-TIME ESTIMATE:
-Reads preprocessing: Timmometric, 15 min per file (2 cores)
-DNA assembly: Canu, 11.5 h (2 cores)
-Assembly evaluation: Quast, 15 min (1 core)
-Annotation: Prokka, 5 min (2 cores)
-(Statistics of how many different functions you get)
-Annotation: eggNOGmapper, 1 h (HHM algorithm)
-Synteny comparison with other closely related genomes: BLAST ~ 2 h
-Aligner: BWA, 5 h (2 cores)
-Differential expression part 1: Htseq, 8 h
-Differential expression part 2: Deseq2, ? h
 
 WORKFLOW:
 
