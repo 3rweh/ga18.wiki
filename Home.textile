@@ -1,6 +1,6 @@
 Welcome to the ga18 wiki for the project course Genome Analysis!
 
-This wiki contains ABSTRACT/INTRODUCTION, PROJECT PLANNING, PROJECT ANALYSIS and finally PROJECT EVALUATION.
+This wiki contains ABSTRACT/INTRODUCTION, PROJECT PLANNING, PROJECT ANALYSIS, PROJECT RESULTS and finally PROJECT EVALUATION.
 
 See README for a day to day update of the laboratory work.
 
@@ -11,12 +11,12 @@ INTRODUCTION:
 
 The course of Genome Analysis required an implementation of a bioinformatic project. Students had to pick one of various preselected scientific papers and try to redo the major parts of the bioinformatic analyses.
 
-I was fortunate to work with "Multi-omics reveal the lifestyle of the acidophilic, mineral-oxidizing model species Leptospirillum ferriphilum" (Christel et al., 2017). According to Christel et al., (2017) the important bioleaching bacteria, L. ferriphilum, doesn't have a complete genome sequence of the type strain. Therefore, the possibilities of investigating its strategies and adaptations to survive and compete are limited. A possible expectation of Christel et al., (2017) was to broaden the ovarall knowledge of L. ferriphilum, and to highlight some informative features to deepen the understanding of bioleaching and biooxidation. The traditional methods for mineral extraction are by far not sustainable and environmentally friendly. Therefore, it might be of everyone's interest to develop the understanding of bioleaching bacteria.
+I was fortunate to work with "Multi-omics reveal the lifestyle of the acidophilic, mineral-oxidizing model species Leptospirillum ferriphilum" (Christel et al., 2017). According to Christel et al., (2017) the important bioleaching bacteria, L. ferriphilum, doesn't have a complete genome sequence of the type strain. Therefore, the possibilities of investigating its strategies and adaptations to survive and compete are limited. A possible expectation of Christel et al., (2017) was to broaden the overall knowledge of L. ferriphilum, and to highlight some informative features to deepen the understanding of bioleaching and biooxidation. The traditional methods for mineral extraction are by far not sustainable and environmentally friendly. Therefore, it might be of everyone's interest to develop the understanding of bioleaching bacteria.
 
-Guidence was provided from four TAs: Alejandro, Andrea, Eva and Guilherme.
+Guidance was given by four TAs: Alejandro, Andrea, Eva and Guilherme.
 An excellent and comprehensive student manual also helped all through the project.
 
-Finnaly, the provided cloud computing system, UPPMAX, was unfortunately down due to maintenance work the first two weeks. This resulted in lost project time.
+Finally, the provided cloud computing system, UPPMAX, was unfortunately down due to maintenance work the first two weeks. This resulted in lost project time.
 
 --------------------------------------------------------------------------------------------------------------------------
 #2018-03-28
@@ -30,15 +30,15 @@ HOW TO DO IT:
 Take good notes while reading the article. Start the planning of the project plan presentation. Start using the created project at Github and upload the files. Get a clear view of the different methods used by the researchers, so that the pipeline can be created with a good understanding of the workflow.
 
 WHEN TO DO IT:
-The project planning has to be crystal clear and well structured the 9th of april. This include getting familiar with the data sets and also rename the files into informative names. 
+The project planning has to be crystal clear and well structured the 9th of April. This include getting familiar with the data sets and also rename the files into informative names. 
 
 The different analyses needed for the project:
 BASIC ANALYSIS:
 Genome assembly of PacBio reads.
-Assembly quality assesment.
+Assembly quality assessment.
 Structural and functional annotation.
 Synteny comparison with a closely realted genome.
-Mapping and counting RNA-seq reads, and anlysing differential expression.
+Mapping and counting RNA-seq reads, and analyzing differential expression.
 Biological interpretation of the results
 
 EXTRA ANALYSES:		
@@ -47,7 +47,7 @@ Annotation refinement (verification and improvement).
 Analysis of metabolic and other functional capabilities.
 Comparative genomics: comparison of genes in common with 1 or more species.
 Identification of other sequences within the genome (promoters, repeats, mobile elements...)
-Deeper analysis of the differential axpression results: e.g. through evaluation of systems and genes that are differentially expressed, comparison with the results in the published paper.
+Deeper analysis of the differential expression results: e.g. through evaluation of systems and genes that are expressed differently, comparison with the results in the published paper.
 
 TIME ESTIMATE:
 Reads preprocessing: Timmometric, 15 min per file (2 cores)
@@ -63,107 +63,102 @@ Differential expression part 2: Deseq2, ? h
 
 --------------------------------------------------------------------------------------------------------------------------
 #2018-05-20
+
 PROJECT ANALYSIS:
 
 * The DNA assembly was done by Canu 1.7. See ./code/01_bash_assembly.sh for exact code used.
+
 * The assembly evaluation was done by Quast. See ./code/03_assembly_qualitycheck.sh for exact code.
+
 * The assembly annotation was done by Prokka. See ./code/04_prokka_code.sh for exact code.
-* Two raw RNA reads were trimmed by Trimmomatic. The other raw RNA reads had been pre trimmed by the teachers. See ./code/06_trimmometric_bash.sh for exact code. 
-* The RNA alignment was done by BWA MEM toghether with samTools to compress and sort the result files. I divided this step into two parts. The script for the alignment piped the outfiles from BWA MEM with samTools to get the compressed files called bam files. Then, I used another script to sort the compressed bam files with another function of samTools. See ./code/05_bwa_mem.sh for exact code for the first part and ./code/07_samtools_sort_bash.sh for the second sorting part. This could easily have been done with one script only. However, I didn't comprehend how to do it at that time.
-* The differential expression part consisted of two parts. One part where the sorted bam files from the BWA MEM and samTools were counted with HTSeq-count. Here it was important to specify options for the HTSeq. See ./code/08_htseq_bash.sh for exact code. The second part analysed the counted files from HTSeq-count with DESeq2 in R. See ./code/10_DESeq2_script.sh for some of the arguments and results provided with DESeq2.
+
+* Two raw RNA reads were trimmed by Trimmomatic. The other raw RNA reads had been pretrimmed by the teachers. See ./code/06_trimmometric_bash.sh for exact code. 
+
+* The RNA alignment was done by BWA MEM together with SamTools to compress and sort the result files. I divided this step into two parts. The script for the alignment piped the outfiles from BWA MEM with SamTools to get the compressed files called bam files. Then, I used another script to sort the compressed bam files with another function of SamTools. See ./code/05_bwa_mem.sh for exact code for the first part and ./code/07_samtools_sort_bash.sh for the second sorting part. This could easily have been done with one script only. However, I didn't comprehend how to do it at that time.
+
+* The differential expression part consisted of two parts. One part where the sorted bam files from the BWA MEM and SamTools were counted with HTSeq-count. Here it was important to specify options for the HTSeq. See ./code/08_htseq_bash.sh for exact code. The second part analysed the counted files from HTSeq-count with DESeq2 in R. See ./code/10_DESeq2_script.sh for some of the arguments and results provided with DESeq2.
+
 * Synteny comparison with other closely related genomes was tested with the annotation file from Prokka using blastp. See ./code/09_blasp_bash.sh for exact code. The comparison was too big and the run didn't finish before the batch job was ended due to time limit. 
 
 --------------------------------------------------------------------------------------------------------------------------
-#2018-05-20
+#2018-05-22
+
+PROJECT RESULTS:
+
+This is a summation of the files used during the project. Input files and used output files from the different steps.
+
+* Genome assembly with Canu:
+  Input: /path/to/christel_2017/DNA_raw_data/ERR*.fastq.gz
+  Output: /path/to/analyses/02_genome_assembly/*result.contigs.fasta
+          /path/to/analyses/02_genome_assembly/*result.report
+
+Comments: Default options were used as instructed and the genome assembly is expected to be of useful quality. 
+
+* Genome assembly quality check:
+  Input: /path/to/christel_2017/reference/OBMB01.fasta
+         /path/to/analyses/02_genome_assembly/*result.contigs.fasta
+  Output: /path/to/analyses/04_quast_results/report.pdf
+
+Comments: The report had similar figures as the research paper when checking the report quickly.
+
+* Genome assembly annotation:
+  Input: /path/to/analyses/02_genome_assembly/*result.contigs.fasta
+  Output: /path/to/analyses/03_genome_annotation/*.faa
+          /path/to/analyses/03_genome_annotation/prokka/*.gff
+
+Comments: No comments.
+
+* Trimming RNA reads:
+  Input: /path/to/christel_2017/RNA_raw_data/*29_*.fastq.gz
+  Output: /path/to/analyses/01_preprocessing/*P*.fastq.gz
+
+Comments: I used the same options and adapter (TruSeq3-PE.fa:2:30:10) as the researchers and the result should be very similar.
+
+* RNA alignment with BWA mem and SamTool:
+  Input: /path/to/analyses/02_genome_assembly/*result.contigs.fasta
+         /path/to/christel_2017/RNA_trimmed_reads/*_P*.gz
+         /path/to/analyses/01_preprocessing/*P*.fastq.gz
+  Output: /path/to/analyses/06_BWA_mem_output/*.bam
+
+Comments: No comments.
+
+* Counting RNA read with HTSeq-count:
+  Input: /path/to/analyses/06_BWA_mem_output/*.bam
+         /path/to/analyses/03_genome_annotation/prokka/*.gff
+  Output: /path/to/analyses/07_HTSeq_output/*.txt
+
+Comments: No comments.
+
+* Synteny comparison with blastp, using the annotation file:
+  Input: /path/to/analyses/03_genome_annotation/*.faa
+  Output: /path/to/analyses/08_blastp_output/*.txt
+
+Comments: This step is the only real misfortune during the project. The results remained.
+
+* Differential expression analysis with DESeq2:
+  Input: /path/to/analyses/07_HTSeq_output/*.txt
+  Output: /path/to/analyses/09_DESeq2/*.png
+          /path/to/code/10_DESeq2_script.sh
+
+Comments: The sh file contains output from some statistical testing on the counts. DESeq found, with a p-value < 0.05, that around 100 counted genes were of real interest. The 92 most expressed genes between the samples were visualized in a plot. I played around with the amount of genes in the heatmap just to see where some interesting mappings could be found and at the same time be able to distinguish the differences in between. 
+
+--------------------------------------------------------------------------------------------------------------------------
+#2018-05-22
+
 PROJECT EVALUATION:
 
+The first two weeks were quiet overwhelming with a lot of theory mixed with the big unknown genome analysis soon-to-be started. The project planning was tricky. It took some time to really understand that the provided student manual actually had everything you could ask for. I cannot say we are used to have instructions of such high quality. That being said, the project planning did not get a good structure. I did not understand as much as I wanted to at that stage. 
 
+When UPPMAX opened up after the maintenance work, most of the students followed the schema suggested by the student manual. When doing so everything got much clearer. 
 
-Reading the paper: Multi-omics Reveals the Lifesyle of he Acidophilic, Mineral-oxidizing Model Species Leptospirillum ferriphilum.
-    
-Notes (almost all the text is copied from the article)
-    
-ABSTRACT:
-Leptospirillum ferriphilum, major role in acidic, metal-rich environments. One of the most prevalent iron oxidizers during moderately thermophilic biomining. PacBio single-molecule real-time (SMRT) long-read sequencing. Previously undiscovered nitrogenas cluster for atmospheric nitrogen fixation and elucidated metabolic systems taking part in energy conservation, carbon fixation, pH homeostasis, heavy metal tolerance, the oxidative stress response, chemotaxis and motility, quorum sensing, and biofilm formation. mRNA transcript counts and protein concentration were compared between different cell population (nutrient solutions). 
-Further accurate proteomic and transcriptomic investigation of this acidophilic model species in the future. Light is shed on adaptation strategies of Leptospirillum ferriphilum for growth on the copper mineral halcopyrite. These data can be used to deepen the understanding and optimization of bioleaching and biooxidation, techniques that present sustaiable and environmentally friendly alternatives to many traditional methods form metal extraction.
+* The parts of the DNA assembly were kind of straight forward, with some exceptions regarding the batch job with Canu for the genome assembly. It was the first time using a cloud computing system and it was the first time writing scripts for batch jobs. So, it took some time before UPPMAX accepted the script and could execute the arguments without failure. The quality check with Quast and the annotation step with PROKKA passed without problems. 
 
-Leptospirillum genus comprises four described species of Gram-negative, chemolitoautotrophic, and acidophilic bacteria. L. ferriphilum type strain gives a temperature optimum of 30 C to 37 C, although many isolated strains are defined as being moderately thermophilic. It hs a pH optimum of 1.4 to 1.8, which requires the cells to maintain an internal cytoplasmic pH close to neutral in the face of an 10⁴-fold proton gradient across the cytoplasmic membrane. Results in the homeostasis mechanisms, including proton pumps.
-    
-A critical sage of biomining is cell attechment and biofilm formation on the ore surface. Understanding the genetics basis for cell attachment on metal sulfides may help in the design of strategies to simulate violeaching rates, speed up the initiation of bioleaching operations, and improve the persistance of active cells in heap bioleaching operations.
+* When starting the part with the RNA reads, suddenly, the so called bag of knowledge went out the window. There were a lot of different reads and it took some time to grasp the meaning of what to do. The script for the BWA alignment took a lot of time to complete. This step included file compression with SamTools and it was difficult to understand how to write the script. The compressed result got sorted without any problem. 
 
-The identification of the genes responsible for biological processes in acidophiles has been hindered until the very recent development of gene knockout systems, and these methods are still lacking for he Leptospirilli. A method to circumvent this limitation is the identification of gene homologs in genome sequences and 		"metagenome-assembled genomes" (MAGs) that hve been used to construct models of individual acidophile strains through to community interactions. Although several genomes and MAGs from L. ferriphilum strains have been reported, the fact tha only a draft genome of the L. ferriphilum type strain is available has hindered efforts 
-to elucidate its metabolic properties and evolutionary relationships with other Leptospirilli.
-    
-However, the study of this article provides the complete, closed genome of L. ferriphilum that allows metabolic insights and reveals evolutionary relationships to the Leptospirilli and other acidophiles. In addition, they have used RNA transcript sequencing and proteomics to identify the genes used for growth on Fe²⁺ and during biomining of chalcopyrie.
-    
-RESULTS AND DISCUSSION:
-The sequencing and assembly of L. ferriphilum DNA gave two polished contiguous sequences (contigs). Contig 1 was 2,569,357 bases with a depth of coverage of 574-fold. Contig 2 was 41,141 bases with a depth of coverage of 33-fold. Although, contig 2 was excluded(?) due to the low-depth coverage and absence of typical plasmid genes.
-    
-The genomes of six L. ferriphilum strains are available, two of which are considered complete. All six genomes show high degree of identity, with 1,769 orthologous gene clusters conserved in all 6 strains. the type strain exhibited the largest number of unique gene clusters, which is reflected in the outgrouping of the two type 
-strain sequences in the phylogenetic tree. Many of the genes that are distinct for a paricular strain seem to be related to insertions or deletions of mobile elements. The NIF cluster seems to be unique to the newly sequenced contig. 
+* HTSeq-count took some time to finish, and I lost important work time when missing necessary options in the first batch job. Therefore, I had to send a new job and wait for the results before starting with the differential expression analysis. At this stage, despite many problems, I felt that we had learned a lot just by trial and error, and of course asking the very helpful teachers for guidance. 
 
-#2018-03-29
+* Meanwhile the HTSeq-count, I started a synteny comparison with the annotation file from PROKKA, and searched it against the database nr (=non-redundant protein sequences) using blastp. I must have missed some vital information, because the search got to big and did not finish with the ten hours provided. I also thought the synteny comparison with the annotation file would not be interesting, since it contained a lot of genes with zero counts. Therefore, my plan was to restart the comparison after the differential expression, when having hand picked some genes of interest. Unfortunately, the provided project time ended before I had the time to do this analysis. 
 
-MATERIALS AND METHODS: 
+* Going on, next obstacle. The DESeq2 analysis. It was like a frustrating pebble in the shoe. I had to update the latest version of R and it did not work. So, I kind of gave up doing the differential expression analysis locally on my computer. Instead I used the available R version at the UPPMAX account. It was not optimal testing the commands directly in the terminal and then saving the results by copying them to a file. But, it worked and I was happy. One important finding, among others, was the number of RNA samples. When searching for which RNA read belonged to which batch sample, I discovered that five out of ten files were duplicates. The files had unique SRA code, but the size of the files and the actual FASTA code of the files were identical. Therefore, I discarded the duplicates from the DESeq2 analysis.
 
-DNA genomic analysis
-PacBio SMRT was used to sequence the genomic DNA. Assembly was conducted with HGAP3 (look it up) at the sequencing facility. The large contig was circularized with Circular after inspection of dot plots produced with Gepard. PROKKA v1.12-beta was used for genome annotation, which included PRODIGAL v2.6.3 for the prediction of protein-encoding sequences. Functional annotation of coding sequences (CDSs) was performed with a custom genus database of related genomes downloaded from the Integrated Microbial Genome (IMG) system: Leptospirillum sp. group IV UBA BS (GOLD identification Ga0053748 [https://gold.jgi.doe.gov/analysis_projects?id⫽Ga0053748]), “Leptospirillum sp. group II C75” (GOLD identification Ga0039193 [https://gold.jgi.doe.gov/analysis_projects?id⫽Ga0039193]), L. ferrooxidans C2-3 (NCBI RefSeq accession number AP012342), L. ferriphilum ML-04 			(NCBI RefSeq accession number CP002919), L. ferriphilum DSM 14647 (GOLD identification Ga0059175 [https://gold.jgi.doe.gov/analysis_projects?id⫽Ga0059175]), and L. ferriphilum YSK (NCBI RefSeq accession number CP007243). Protein sequences were searched (blastp) in PROKKA against the genus database, and annotation of best-matching hits were transferred with an E value cutoff of 1e-9. Additionally, the standard database in PROKKA were searched. For additional information , in-house hidden Markov model (HMM) database were searched, 
-including KEGG orthologous groups (KOs), PFAM, TIGRFAM, UniProt-enzymes, and MetaCyt (additional details are available in reference 74). Furthermore, the annotation tool Pannzer was applied.
-
-RNA transciptomic anlysis
-A custom pipeline was written in snakemake (76)... the source code is available at (https://git-r3lab.uni.lu/malte.herold/LF_omics_analysis. TRIMMOMATIC v0.36 was used for preprocess raw reads for RNA sequencing. TruSeq3-PE.fa was used for adapters. Preprocessed reads were mapped onto a concatination of reference genomes of three acidophiles, including the newly assembled chromosome of L. ferriphilum, with bowtie2 v2.3.2 with default settings.Read mappings to CDSs were counted with the software featureCounts from subread package v1.5.2 (78), and the -s 2 option was used to include only reads on the correct strand. Raw reads counts were normalized to the gene length and the sum of total counted reads. Normalized counts were represented as transcripts per million base pairs (TPM). Raw counts for the CDS features of continuous and batch culture samples were subjected to differential analysis with DeSeq2 v1.16.1 (79).
-
-Proteomics and protein identification
--
-
-DATA AVAILABILITY:	
-BioProject: PRJEB21703. Assembly: GCA_900198525.1. Raw reads for transciptome sequencing: PRJEB21842.
-
-End of article notes.
-
-----------------------------------------------------------------------------------------------------------------
-
-
-WORKFLOW:
-
-# 1 Reads quality control
-There is a specific file for this, the other files have already been quality controlled. To think about: What is the structure of the FASTQ file? How is the quality of the data stored in the FASTQ files? How are paired reads identified? Hos is the quality of your data? What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
-Software: FASTQC
-
-# 2 Reads preprocessing
-An essential step when working with short-reads is removing the low quality base-calls and present adapters from reads. Step is already done. To think about: How many reads have been discarded after trimming? How can this affect your future analyses and results? How is the quality of your data after trimming? What do the LEADING, TRAILING and SLIDINGWINDOW options do?
-Software: Trimmomatic
-
-# 3 Genome and Metagenome Assembly
-There are different assemblers that can be used depending on the characteristics of your sequencing reads (short or long reads) and the kind of data (DNA, RNA, metagenome...). To think about: What information can you get from the plots and reports given by the assembler? What intermediate steps generate informative output about the assembly? How many contigs do you expect? How many do you obtain? What is the difference between a contig and a unitig? What is the difference between a contig and a scaffhold? What are the kmers? What kmer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big kmer? Some assemblers can include a read-correction step before doing the assembly. What is this step doing? How different do different assemblers perform for the same data? Can you see any other letter apart from AGTC in your assembly? If so, what are those?
-DNA assembly software: Canu (de novo long reads), SOAPdenovo (short reads that can produce large genomes), Megahit (especially designed for large and complex metagenomics NGS reads)
-RNA assembly software: Trinity (de novo reconstruction of transcriptomes from RNA-seq data) On Uppmax use the version 2.4.0.
-
-# 4 Assembly evaluation
-There are different strategies to test how good an assembly is. To think about: what do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig...) How does your assembly compare with the reference assembly? What can havecaused the difference? What do you think your assembly is better/worse than the public one? When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?
-Assembly evaluation software: QUAST, MUMmerplot.
-
-# 5 Binning
-To think about: Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use? Check how many contigs you have in your metagenome assembly, and look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?
-Software: Metabat
-
-# 6 Binning evaluation
-To think about: How does CheckM estimate completeness of your genomes? What are the contamination values? Do you think this reflects the actual completeness and contamination of your genome? What is the difference between the estimates of "contamination" and "heterogeneity"? How precise are the taxonomic ID's you initially got? Is it useful to have a rough ID of your assembled genome? Why?
-Software: CheckM. NOTES: install CheckM on your home directory $HOME/.local/bin in UPPMAX. See page 29 in the student manual for commands.
-
-# 7 Annotation
-This step is to predict what genetic elements the assembly encodes.To think about: What types of features are detected by the software? Which ones are more reliable a priori? How many features of each kind are detected in your contigs? Do you detect the same number of features of each kind are detected in your contigs? How do they differ? Why is it more difficult to do the functional annotation in eukaryotic genomes? How many genes are annotated as "hypothetical protein"? Why is that so? How would you tackle that problem? How can you evaluate the quality of the obtained functional annotation? How comparable are the results obtained from two different structural annotation softwares?
-Software: Prokka (PROK), Maker2 (EUK)
-
-# 8 Homology search
-To think about: How relevant is the output format that you choose? How do the resulting hits vary when you change the minimum e-value? How is the alignment score calculated? How important is the number of threads when you blast against database, or against a particular sequence?
-Software: Blastn
-
-# 9 Mapping
-
-
-# 10 Post-mapping analyses
-
-# 11 Read counting
-
-# 12 Expression analyses
+Finally, this project has been a real pleasure. It is sad the time is over. I can speak for the majority when I say that we have learnt a lot. Many of us are ranking this course as one of the absolute best happenings in our four years at the university. Very often the apprentices forget to praise their teachers. I am very grateful for the excellent guidance provided by the teachers. Thank you!
